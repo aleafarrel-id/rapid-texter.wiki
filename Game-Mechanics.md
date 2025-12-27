@@ -45,6 +45,9 @@ Panduan lengkap untuk gameplay, scoring system, dan progression mechanics di **R
    ↓
 6. View Results & Progress
 ```
+---
+
+![Game Flow Details](https://github.com/aleafarrel-id/rapid-texter/documentation/flow_chart.png)
 
 ---
 
