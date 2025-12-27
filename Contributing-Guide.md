@@ -1,45 +1,45 @@
 # 🤝 Contributing Guide
 
-Thank you for your interest in contributing to **Rapid Texter**! This guide will help you get started quickly.
+Terima kasih atas minat Anda untuk berkontribusi ke **Rapid Texter**! Panduan ini akan membantu Anda memulai dengan cepat.
 
 ---
 
-## 📋 Table of Contents
+## 📋 Daftar Isi
 
-- [[Ways to Contribute](https://claude.ai/chat/5832e22d-101e-4703-b009-079df9a87866#ways-to-contribute)](#ways-to-contribute)
-- [[Getting Started](https://claude.ai/chat/5832e22d-101e-4703-b009-079df9a87866#getting-started)](#getting-started)
-- [[Code Style Guide](https://claude.ai/chat/5832e22d-101e-4703-b009-079df9a87866#code-style-guide)](#code-style-guide)
-- [[Git Workflow](https://claude.ai/chat/5832e22d-101e-4703-b009-079df9a87866#git-workflow)](#git-workflow)
-- [[Pull Request Process](https://claude.ai/chat/5832e22d-101e-4703-b009-079df9a87866#pull-request-process)](#pull-request-process)
-- [[Issue Reporting](https://claude.ai/chat/5832e22d-101e-4703-b009-079df9a87866#issue-reporting)](#issue-reporting)
-- [[Questions?](https://claude.ai/chat/5832e22d-101e-4703-b009-079df9a87866#questions)](#questions)
+- [Ways to Contribute](#-ways-to-contribute)
+- [Getting Started](#-getting-started)
+- [Code Style Guide](#-code-style-guide)
+- [Git Workflow](#-git-workflow)
+- [Pull Request Process](#-pull-request-process)
+- [Issue Reporting](#-issue-reporting)
+- [Questions?](#-questions)
 
 ---
 
 ## 🎯 Ways to Contribute
 
 ### 🐛 Report Bugs
-Found a bug? [[Open an issue](https://github.com/aleafarrel-id/rapid-texter/issues)](https://github.com/aleafarrel-id/rapid-texter/issues) with:
-- Clear title and description
+[Buka issue](https://github.com/aleafarrel-id/rapid-texter/issues) dengan:
+- Title dan description yang jelas
 - Steps to reproduce
 - Expected vs actual behavior
 - System information (OS, compiler)
 
 ### 💡 Suggest Features
-Have an idea? [[Create a feature request](https://github.com/aleafarrel-id/rapid-texter/issues)](https://github.com/aleafarrel-id/rapid-texter/issues) with:
-- Problem you're trying to solve
-- Proposed solution
-- Alternative approaches considered
+[Buat feature request](https://github.com/aleafarrel-id/rapid-texter/issues) dengan:
+- Problem yang ingin diselesaikan
+- Solusi yang diusulkan
+- Alternative approaches
 
 ### 📚 Improve Documentation
-- Fix typos or unclear explanations
+- Fix typos
 - Add missing information
 - Create tutorials
 - Translate documentation
 
 ### 💻 Write Code
-- Look for `good-first-issue` label
-- Bug fixes and new features
+- Cari label `good-first-issue`
+- Bug fixes dan new features
 - Performance improvements
 - Code refactoring
 
@@ -56,16 +56,16 @@ Have an idea? [[Create a feature request](https://github.com/aleafarrel-id/rapid
 ### Quick Start
 
 ```bash
-# 1. Fork the repository on GitHub
+# 1. Fork repository di GitHub
 
-# 2. Clone your fork
+# 2. Clone fork Anda
 git clone https://github.com/YOUR_USERNAME/rapid-texter.git
 cd rapid-texter
 
 # 3. Add upstream remote
 git remote add upstream https://github.com/aleafarrel-id/rapid-texter.git
 
-# 4. Create a branch
+# 4. Create branch
 git checkout -b feature/your-feature-name
 
 # 5. Make changes and test
@@ -73,14 +73,14 @@ cmake CMakeLists.txt
 cmake --build .
 ./RapidTexter  # Test your changes
 
-# 6. Commit with clear message
+# 6. Commit dengan message jelas
 git add .
 git commit -m "Add: your feature description"
 
-# 7. Push to your fork
+# 7. Push ke fork Anda
 git push origin feature/your-feature-name
 
-# 8. Open Pull Request on GitHub
+# 8. Open Pull Request di GitHub
 ```
 
 ### Before Contributing
@@ -92,9 +92,9 @@ git push origin feature/your-feature-name
 - Basic C++ knowledge
 
 **Recommended Reading:**
-- [[Project Structure](https://claude.ai/chat/Project-Structure)](Project-Structure) - Understand architecture
-- [[API Reference](https://claude.ai/chat/API-Reference)](API-Reference) - Learn the API
-- [[Build Guide](https://claude.ai/chat/Build-Guide)](Build-Guide) - Setup environment
+- [[Project-Structure]] - Understand architecture
+- [[API-Reference]] - Learn the API
+- [[Build-Guide]] - Setup environment
 
 ---
 
@@ -216,17 +216,18 @@ Fixes #123
 ```
 
 **Types:**
-- `Add:` New feature
-- `Fix:` Bug fix
-- `Update:` Modify existing feature
-- `Refactor:` Code restructuring
-- `Docs:` Documentation only
-- `Style:` Formatting changes
-- `Test:` Add/modify tests
-- `Chore:` Build, dependencies
+| Type | Description |
+|------|-------------|
+| `Add:` | New feature |
+| `Fix:` | Bug fix |
+| `Update:` | Modify existing feature |
+| `Refactor:` | Code restructuring |
+| `Docs:` | Documentation only |
+| `Style:` | Formatting changes |
+| `Test:` | Add/modify tests |
+| `Chore:` | Build, dependencies |
 
-**Examples:**
-
+**Example:**
 ```bash
 # ✓ Good
 Add: Theme support for custom colors
@@ -307,7 +308,7 @@ Docs: Add contributing guidelines
 
 ### After PR Submission
 
-1. Wait for review (usually 3-7 days)
+1. Wait for review (3-7 days)
 2. Address feedback
 3. Re-request review
 4. Merge! 🎉
@@ -400,29 +401,6 @@ cmake --build .
 
 ---
 
-## 📚 Documentation
-
-### When to Update Docs
-
-- **New feature** → Update [[Game Mechanics](https://claude.ai/chat/Game-Mechanics)](Game-Mechanics)
-- **API changes** → Update [[API Reference](https://claude.ai/chat/API-Reference)](API-Reference)
-- **Build changes** → Update [[Build Guide](https://claude.ai/chat/Build-Guide)](Build-Guide)
-- **Architecture changes** → Update [[Project Structure](https://claude.ai/chat/Project-Structure)](Project-Structure)
-
-### Code Comments
-
-```cpp
-// ✓ Good - Explain WHY
-// Lock cursor to prevent accidental deletion of correct words
-int findCheckpoint() { ... }
-
-// ✗ Bad - State the obvious
-// Set x to 5
-int x = 5;
-```
-
----
-
 ## ❓ Questions?
 
 ### Getting Help
@@ -433,9 +411,8 @@ int x = 5;
 - Try to solve it yourself
 
 **Where to Ask:**
-- **Technical questions:** [[Open an issue](https://github.com/aleafarrel-id/rapid-texter/issues)](https://github.com/aleafarrel-id/rapid-texter/issues)
-- **General discussion:** [[GitHub Discussions](https://github.com/aleafarrel-id/rapid-texter/discussions)](https://github.com/aleafarrel-id/rapid-texter/discussions)
-- **Private matters:** Email maintainers
+- **Technical questions:** [GitHub Issues](https://github.com/aleafarrel-id/rapid-texter/issues)
+- **General discussion:** [GitHub Discussions](https://github.com/aleafarrel-id/rapid-texter/discussions)
 
 **When Asking:**
 - Be specific
@@ -450,11 +427,6 @@ int x = 5;
 - Be respectful of different viewpoints
 - Accept constructive criticism
 - Focus on what's best for the project
-
-**Unacceptable:**
-- Harassment or trolling
-- Insulting/derogatory comments
-- Publishing private information
 
 ---
 
@@ -473,37 +445,16 @@ int x = 5;
 
 ---
 
-## 📖 Learning Resources
-
-### C++
-- [[cppreference.com](https://en.cppreference.com/)](https://en.cppreference.com/) - C++ reference
-- [[learncpp.com](https://www.learncpp.com/)](https://www.learncpp.com/) - Free tutorials
-
-### Git
-- [[Git Documentation](https://git-scm.com/doc)](https://git-scm.com/doc)
-- [[GitHub Guides](https://guides.github.com/)](https://guides.github.com/)
-
-### CMake
-- [[CMake Tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)
-
----
-
-## 🙏 Thank You!
-
-Every contribution makes Rapid Texter better for everyone. Whether it's a bug fix, new feature, documentation, or testing - **your help is appreciated!** 🎉
-
----
-
 ## 📚 Related Documentation
 
-- **[[Home](https://claude.ai/chat/Home)](Home)** - Wiki home page
-- **[[Project Structure](https://claude.ai/chat/Project-Structure)](Project-Structure)** - Understand the codebase
-- **[[Build Guide](https://claude.ai/chat/Build-Guide)](Build-Guide)** - Setup development
-- **[[API Reference](https://claude.ai/chat/API-Reference)](API-Reference)** - Technical docs
-- **[[Game Mechanics](https://claude.ai/chat/Game-Mechanics)](Game-Mechanics)** - Game features
+- [[Home]] - Wiki home page
+- [[Project-Structure]] - Understand the codebase
+- [[Build-Guide]] - Setup development
+- [[API-Reference]] - Technical docs
+- [[Game-Mechanics]] - Game features
 
 ---
 
-**Maintainers:** Alea Farrel - [[@aleafarrel-id](https://github.com/aleafarrel-id)](https://github.com/aleafarrel-id)  
+**Maintainer:** Alea Farrel - [@aleafarrel-id](https://github.com/aleafarrel-id)  
 **License:** MIT  
 **Last Updated:** December 2025
