@@ -44,10 +44,10 @@ Rapid Texter menggunakan **object-oriented architecture** dengan clear separatio
 │                    (State Machine)                          │
 ├─────────────────────────────────────────────────────────────┤
 │  ┌─────────────┐  ┌─────────────┐  ┌──────────────────────┐ │
-│  │  Terminal   │  │ TextProvider │  │   ProgressManager   │ │
-│  │ (I/O, UI)   │  │   (Words)    │  │   (Persistence)     │ │
+│  │  Terminal   │  │ TextProvider│  │   ProgressManager    │ │
+│  │ (I/O, UI)   │  │   (Words)   │  │   (Persistence)      │ │
 │  └──────┬──────┘  └─────────────┘  └──────────────────────┘ │
-│         │                                                    │
+│         │                                                   │
 │  ┌──────┴──────┐  ┌─────────────┐                           │
 │  │   GameUI    │  │    Stats    │                           │
 │  │ (Rendering) │  │ (Metrics)   │                           │
