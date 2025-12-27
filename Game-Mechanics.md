@@ -47,7 +47,14 @@ Panduan lengkap untuk gameplay, scoring system, dan progression mechanics di **R
 ```
 ---
 
-![Game Flow Details](https://github.com/aleafarrel-id/rapid-texter/documentation/flow_chart.png)
+![Game Flow Details](https://github.com/aleafarrel-id/rapid-texter/blob/main/documentation/flow_chart.png)
+
+Arrows / Lines : 
+* 🟩(Green)       True
+* 🟥(Red)         False
+* 🟨(Yellow)      Secondary Flow
+* 🟧(Orange)      Main Flow
+* 🟪(Purple)      Back / Return
 
 ---
 
