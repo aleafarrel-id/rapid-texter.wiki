@@ -30,10 +30,12 @@ rapid-texter/
 ├── 📄 create_appimage.sh         # Linux AppImage builder script
 ├── 📄 make_installer.nsi         # Windows NSIS installer script
 │
-├── 📂 assets/                    # Word database files
+├── 📂 assets/                    # Word database & sound effects
 │   ├── en.txt                    # English word dictionary (1000+ words)
 │   ├── id.txt                    # Indonesian word dictionary (1000+ words)
-│   └── prog.txt                  # Programming syntax database (C++ keywords)
+│   ├── prog.txt                  # Programming syntax database (C++ keywords)
+│   ├── true.wav                  # SFX untuk aksi berhasil
+│   └── false.wav                 # SFX untuk aksi gagal/invalid
 │
 ├── 📂 resources/                 # Windows resource files
 │   ├── app.rc                    # Windows resource script (icon + metadata)
@@ -49,7 +51,10 @@ rapid-texter/
 ├── 📂 include/                   # C++ Header files
 │   ├── GameEngine.h              # Main game engine and state machine
 │   ├── GameUI.h                  # UI rendering utilities
+│   ├── HistoryManager.h          # Game history persistence
 │   ├── ProgressManager.h         # Campaign progress persistence
+│   ├── SFXManager.h              # Sound effects manager
+│   ├── SettingsManager.h         # User settings persistence
 │   ├── Stats.h                   # Statistics calculation struct
 │   ├── Terminal.h                # Cross-platform terminal wrapper
 │   └── TextProvider.h            # Word database provider
@@ -57,7 +62,10 @@ rapid-texter/
 └── 📂 src/                       # C++ Implementation files
     ├── GameEngine.cpp            # Game logic implementation
     ├── GameUI.cpp                # UI rendering implementation
+    ├── HistoryManager.cpp        # History save/load implementation
     ├── ProgressManager.cpp       # Progress save/load implementation
+    ├── SFXManager.cpp            # Sound effects implementation
+    ├── SettingsManager.cpp       # Settings save/load implementation
     ├── Terminal.cpp              # Terminal API implementation
     ├── TextProvider.cpp          # Word filtering and selection
     └── main.cpp                  # Application entry point
@@ -204,6 +212,30 @@ untuk
 
 ---
 
+### `assets/true.wav`
+
+**Purpose:** Sound effect untuk aksi berhasil
+
+| Aspect | Detail |
+|--------|--------|
+| Format | WAV (uncompressed) |
+| Duration | ~0.2 seconds |
+| Trigger | Navigasi berhasil, input valid |
+
+---
+
+### `assets/false.wav`
+
+**Purpose:** Sound effect untuk aksi gagal
+
+| Aspect | Detail |
+|--------|--------|
+| Format | WAV (uncompressed) |
+| Duration | ~0.2 seconds |
+| Trigger | Input invalid, pagination mentok |
+
+---
+
 ## 🎨 Resources Folder
 
 ### `resources/app.rc`
@@ -323,10 +355,12 @@ untuk
 
 **Key Methods:**
 - `run()` - Main loop
+- `handleMenuMain()` - Main menu (Start, History, Quit)
 - `handleMenuLanguage()` - Language selection
 - `handleMenuDuration()` - Duration selection
 - `handleMenuMode()` - Mode selection
 - `handleMenuDifficulty()` - Difficulty selection
+- `handleMenuHistory()` - History dengan pagination
 - `gameLoop()` - Gameplay loop
 - `showResults()` - Results screen
 - `playRickRoll()` - Easter egg
@@ -430,6 +464,61 @@ untuk
 
 ---
 
+### `include/HistoryManager.h`
+
+**Purpose:** Manager untuk menyimpan history permainan
+
+**Key Components:**
+| Component | Description |
+|-----------|-------------|
+| `HistoryEntry` struct | Data satu entry history |
+| `HistoryManager` class | Save/load history manager |
+
+**Features:**
+- Save/Load ke JSON
+- Pagination support
+- Auto-save setiap entry baru
+- Clear history option
+
+📚 **Lihat [[API-HistoryManager]] untuk dokumentasi lengkap**
+
+---
+
+### `include/SFXManager.h`
+
+**Purpose:** Manager untuk sound effects
+
+**Key Methods:**
+- `playTrue()` - Play sound aksi berhasil
+- `playFalse()` - Play sound aksi gagal
+- `toggle()` - Toggle SFX on/off
+- `isEnabled()` - Check status SFX
+- `preload()` - Warm up audio subsystem
+
+📚 **Lihat [[API-SFXManager]] untuk dokumentasi lengkap**
+
+---
+
+### `include/SettingsManager.h`
+
+**Purpose:** Manager untuk pengaturan user persisten
+
+**Features:**
+- Save/Load settings ke JSON
+- SFX toggle persistence
+- Default duration persistence
+- Cross-platform file paths
+
+**File Locations:**
+| Platform | Path |
+|----------|------|
+| Windows | `%APPDATA%\RapidTexter\settings.json` |
+| Linux | `~/.local/share/RapidTexter/settings.json` |
+
+📚 **Lihat [[API-SettingsManager]] untuk dokumentasi lengkap**
+
+---
+
 ## 💻 Src Folder (Implementation)
 
 ### `src/GameEngine.cpp`
@@ -499,6 +588,46 @@ untuk
 
 ---
 
+### `src/HistoryManager.cpp`
+
+**Implementations:**
+- JSON Parser untuk history entries
+- Timestamp generation
+- Pagination logic
+- Cross-platform file paths
+
+**File Locations:**
+| Platform | Path |
+|----------|------|
+| Windows | `%APPDATA%\RapidTexter\history.json` |
+| Linux | `~/.local/share/RapidTexter/history.json` |
+
+---
+
+### `src/SFXManager.cpp`
+
+**Implementations:**
+
+**Windows:**
+- `PlaySound()` dari Windows Multimedia API (winmm)
+- Asynchronous playback dengan `SND_ASYNC`
+
+**Linux:**
+- Auto-detect audio player (`paplay` atau `aplay`)
+- Background playback dengan fork/exec
+
+---
+
+### `src/SettingsManager.cpp`
+
+**Implementations:**
+- Simple JSON Parser
+- Auto-create directory dan file
+- Platform-specific file paths
+- Default values (sfx: true, duration: 30s)
+
+---
+
 ### `src/main.cpp`
 
 **Size:** ~10 lines
@@ -549,12 +678,12 @@ CMakeLists.txt → CMake → Platform Detection
 
 | Category | Count | Lines |
 |----------|-------|-------|
-| Headers | 6 | ~600 |
-| Implementation | 6 | ~2500 |
-| Assets | 3 | 2000+ words |
+| Headers | 9 | ~900 |
+| Implementation | 9 | ~3500 |
+| Assets | 5 | 2000+ words + 2 WAV |
 | Scripts | 4 | ~500 |
 | Config | 5 | ~300 |
-| **Total** | **24 files** | **~3900 lines** |
+| **Total** | **32 files** | **~5200 lines** |
 
 ---
 

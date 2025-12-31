@@ -101,6 +101,16 @@ cmake --build .
 - 🏅 Programmer Certification
 - ✨ Hidden credits dengan animasi khusus
 
+### 🔊 Sound Effects
+- Feedback audio untuk navigasi berhasil/gagal
+- Toggle on/off dengan tombol 'S'
+- Persisten (tersimpan di settings)
+
+### 📜 Game History
+- Riwayat semua permainan tersimpan
+- Pagination untuk navigasi history
+- Clear history option
+
 ---
 
 ## 🎯 Ringkasan

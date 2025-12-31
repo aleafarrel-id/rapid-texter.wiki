@@ -33,17 +33,19 @@ Panduan lengkap untuk gameplay, scoring system, dan progression mechanics di **R
 ### Game Flow
 
 ```
-1. Select Language (ID/EN)
+1. Main Menu (Start/History/Quit)
    ↓
-2. Choose Duration (15s/30s/60s/Custom/Unlimited)
+2. Select Language (ID/EN)
    ↓
-3. Pick Mode (Manual/Campaign)
+3. Choose Duration (15s/30s/60s/Custom/Unlimited)
    ↓
-4. Select Difficulty or Set Target
+4. Pick Mode (Manual/Campaign)
    ↓
-5. Play!
+5. Select Difficulty or Set Target
    ↓
-6. View Results & Progress
+6. Play!
+   ↓
+7. View Results & Progress
 ```
 ---
 
@@ -273,11 +275,49 @@ Accuracy = (Correct Keystrokes / Total Keystrokes) × 100%
 | `Backspace` | Delete (smart lock) |
 | `TAB` | Restart with new words |
 | `ESC` | Exit to menu |
+| `S` | Toggle sound effects |
 
 ### Smart Backspace Lock
 - Tidak bisa hapus kata yang sudah benar
 - Only delete characters after last correct space
 - Prevents accidental deletion of progress
+
+---
+
+## 🔊 Sound Effects
+
+Rapid Texter memiliki sound feedback untuk navigasi:
+
+| Sound | Trigger |
+|-------|---------|
+| `true.wav` | Navigasi berhasil, input valid |
+| `false.wav` | Input invalid, pagination mentok |
+
+**Toggle SFX:**
+- Tekan `S` dari menu manapun
+- Status ditampilkan di status bar
+- Settings tersimpan otomatis
+
+---
+
+## 📜 Game History
+
+Semua permainan dicatat di history:
+
+| Data | Description |
+|------|-------------|
+| WPM | Words Per Minute |
+| Accuracy | Persentase akurasi |
+| Errors | Jumlah kesalahan |
+| Difficulty | Level kesulitan |
+| Language | Bahasa yang digunakan |
+| Mode | Manual atau Campaign |
+| Timestamp | Waktu permainan |
+
+**Akses History:**
+- Pilih "History" dari Main Menu
+- Gunakan `N`/`P` untuk navigasi halaman
+- Tekan `C` untuk clear history
 
 ---
 

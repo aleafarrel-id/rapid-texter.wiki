@@ -39,7 +39,7 @@ public:
     
     void drawBox(int x, int y, int w, int h, Color color = Color::WHITE);
     void printCentered(int y, std::string text, Color color = Color::DEFAULT);
-    void drawStatusBar(const std::string& language, int duration, const std::string& mode);
+    void drawStatusBar(const std::string& language, int duration, const std::string& mode, bool sfxEnabled = true);
     std::string getStringInput(bool digitsOnly = false);
 
 private:
@@ -142,28 +142,31 @@ ui.printCentered(7, "Press any key to start", Color::WHITE);
 Menggambar status bar di bawah layar.
 
 ```cpp
-void drawStatusBar(const std::string& language, int duration, const std::string& mode)
+void drawStatusBar(const std::string& language, int duration, const std::string& mode, bool sfxEnabled = true)
 ```
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `language` | string | Current language ("id", "en", "prog") |
-| `duration` | int | Duration in seconds (-1 for unlimited) |
-| `mode` | string | Game mode ("manual", "campaign") |
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `language` | string | - | Current language ("id", "en", "prog") |
+| `duration` | int | - | Duration in seconds (-1 for unlimited) |
+| `mode` | string | - | Game mode ("manual", "campaign") |
+| `sfxEnabled` | bool | true | Status SFX (true = On, false = Off) |
 
 **Output:**
 ```
-[ID] │ 30s │ Campaign                          Status Bar
+[ID] │ 30s │ Campaign │ SFX: ON                    Status Bar
 ```
 
 **Features:**
 - Full-width background color
 - Left-aligned info sections
 - Separator characters
+- SFX status indicator
 
 **Example:**
 ```cpp
-ui.drawStatusBar("en", 60, "manual");
+ui.drawStatusBar("en", 60, "manual", true);   // SFX: ON
+ui.drawStatusBar("id", 30, "campaign", false); // SFX: OFF
 ```
 
 ---

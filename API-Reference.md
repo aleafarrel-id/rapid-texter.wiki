@@ -24,7 +24,10 @@ Rapid Texter menggunakan **object-oriented architecture** dengan clear separatio
 | **GameEngine** | Orchestrator utama (State Machine) |
 | **Terminal** | Platform abstraction layer |
 | **TextProvider** | Data provider untuk word banks |
-| **ProgressManager** | Persistence layer |
+| **ProgressManager** | Progress persistence layer |
+| **HistoryManager** | Game history persistence |
+| **SFXManager** | Sound effects management |
+| **SettingsManager** | User settings persistence |
 | **GameUI** | Rendering utility functions |
 | **Stats** | Statistics calculation |
 
@@ -48,10 +51,15 @@ Rapid Texter menggunakan **object-oriented architecture** dengan clear separatio
 │  │ (I/O, UI)   │  │   (Words)   │  │   (Persistence)      │ │
 │  └──────┬──────┘  └─────────────┘  └──────────────────────┘ │
 │         │                                                   │
-│  ┌──────┴──────┐  ┌─────────────┐                           │
-│  │   GameUI    │  │    Stats    │                           │
-│  │ (Rendering) │  │ (Metrics)   │                           │
-│  └─────────────┘  └─────────────┘                           │
+│  ┌──────┴──────┐  ┌─────────────┐  ┌──────────────────────┐ │
+│  │   GameUI    │  │    Stats    │  │   HistoryManager     │ │
+│  │ (Rendering) │  │ (Metrics)   │  │   (History)          │ │
+│  └─────────────┘  └─────────────┘  └──────────────────────┘ │
+│                                                             │
+│  ┌─────────────┐  ┌─────────────────────────────────────┐ │
+│  │ SFXManager  │  │         SettingsManager             │ │
+│  │   (Audio)   │  │       (User Preferences)            │ │
+│  └─────────────┘  └─────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -171,6 +179,76 @@ Persistence layer untuk campaign progress.
 
 ---
 
+### HistoryManager
+
+Persistence layer untuk game history.
+
+| Aspect | Detail |
+|--------|--------|
+| Header | `include/HistoryManager.h` |
+| Implementation | `src/HistoryManager.cpp` |
+| Format | JSON file |
+
+**Methods:**
+
+| Method | Description |
+|--------|-------------|
+| `saveEntry()` | Simpan entry baru |
+| `loadHistory()` | Load dari file |
+| `getPage()` | Get entries per halaman |
+| `clearHistory()` | Hapus semua history |
+
+📚 **[[API-HistoryManager|Full Documentation →]]**
+
+---
+
+### SFXManager
+
+Sound effects management.
+
+| Aspect | Detail |
+|--------|--------|
+| Header | `include/SFXManager.h` |
+| Implementation | `src/SFXManager.cpp` |
+| Type | Static class |
+
+**Methods:**
+
+| Method | Description |
+|--------|-------------|
+| `playTrue()` | Play success sound |
+| `playFalse()` | Play error sound |
+| `toggle()` | Toggle SFX on/off |
+| `isEnabled()` | Check SFX status |
+| `preload()` | Warm up audio |
+
+📚 **[[API-SFXManager|Full Documentation →]]**
+
+---
+
+### SettingsManager
+
+User settings persistence.
+
+| Aspect | Detail |
+|--------|--------|
+| Header | `include/SettingsManager.h` |
+| Implementation | `src/SettingsManager.cpp` |
+| Type | Static class |
+
+**Methods:**
+
+| Method | Description |
+|--------|-------------|
+| `load()` | Load settings |
+| `save()` | Save settings |
+| `getSfxEnabled()` | Get SFX status |
+| `getDefaultDuration()` | Get default duration |
+
+📚 **[[API-SettingsManager|Full Documentation →]]**
+
+---
+
 ### Stats
 
 Struktur data untuk statistik gameplay.
@@ -217,16 +295,36 @@ struct LanguageProgress {
 
 ---
 
+### HistoryEntry
+
+Struct untuk menyimpan satu entry history permainan.
+
+```cpp
+struct HistoryEntry {
+    double wpm;               // Words Per Minute
+    double accuracy;          // Accuracy percentage (0-100)
+    int errors;               // Jumlah kesalahan
+    std::string difficulty;   // "Easy", "Medium", "Hard", "Programmer"
+    std::string language;     // "ID", "EN", "PROG"
+    std::string mode;         // "Manual", "Campaign"
+    std::string timestamp;    // DD/MM/YYYY HH:MM:SS
+};
+```
+
+---
+
 ## 🔢 Enumerations
 
 ### GameState
 
 ```cpp
 enum class GameState {
+    MENU_MAIN,          // Menu utama (Start, History, Quit)
     MENU_LANGUAGE,      // Menu pemilihan bahasa
     MENU_DURATION,      // Menu pemilihan durasi
     MENU_MODE,          // Menu pemilihan mode
     MENU_DIFFICULTY,    // Menu kesulitan
+    MENU_HISTORY,       // Menu history dengan pagination
     PLAYING,            // Game berlangsung
     RESULTS,            // Layar hasil
     CREDITS,            // Layar credits
@@ -428,6 +526,9 @@ textProvider.loadWords("en", "nonexistent.txt");
 | GameUI | [[API-GameUI]] |
 | TextProvider | [[API-TextProvider]] |
 | ProgressManager | [[API-ProgressManager]] |
+| HistoryManager | [[API-HistoryManager]] |
+| SFXManager | [[API-SFXManager]] |
+| SettingsManager | [[API-SettingsManager]] |
 | Stats | [[API-Stats]] |
 
 ---

@@ -48,6 +48,7 @@ private:
     GameUI gameUI;
     TextProvider textProvider;
     ProgressManager progressManager;
+    HistoryManager historyManager;    // NEW: History persistence
     
     // State Management
     GameState currentState;
@@ -72,7 +73,9 @@ private:
     bool isGameStarted;
     bool rickRollAlreadyShown;
     
-    // Private Methods
+    // Private Methods - State Handlers
+    void handleMenuMain();        // NEW: Main menu (Start, History, Quit)
+    void handleMenuHistory();     // NEW: History dengan pagination
     void handleMenuLanguage();
     void handleMenuDuration();
     void handleMenuMode();
@@ -80,12 +83,15 @@ private:
     void gameLoop();
     void showResults();
     void showCredits();
+    
+    // Private Methods - Game Logic
     void renderGame();
     void processInput(char c);
     void resetSession();
     void playRickRoll();
     void restoreLanguageFromProgrammerMode();
     bool showResetConfirmation();
+    bool showClearHistoryConfirmation();  // NEW: Clear history dialog
 };
 ```
 
@@ -140,6 +146,51 @@ engine.run();  // Blocks until user exits
 
 ### State Handlers
 
+#### `handleMenuMain()`
+
+Handle main menu (Start, History, Quit).
+
+```cpp
+void handleMenuMain()
+```
+
+**Input Options:**
+| Key | Action |
+|-----|--------|
+| `1` | Start Game → MENU_LANGUAGE |
+| `2` | View History → MENU_HISTORY |
+| `Q` | Quit application |
+| `S` | Toggle SFX on/off |
+
+**Transition:** `MENU_MAIN` → `MENU_LANGUAGE` atau `MENU_HISTORY`
+
+---
+
+#### `handleMenuHistory()`
+
+Handle history menu dengan pagination.
+
+```cpp
+void handleMenuHistory()
+```
+
+**Input Options:**
+| Key | Action |
+|-----|--------|
+| `N` | Next page |
+| `P` | Previous page |
+| `C` | Clear history (dengan konfirmasi) |
+| `B` / `ESC` | Back to main menu |
+
+**Display:**
+- Shows 5 entries per page
+- Each entry: WPM, Accuracy, Errors, Difficulty, Language, Mode, Timestamp
+- Page navigation indicator
+
+**Transition:** `MENU_HISTORY` → `MENU_MAIN`
+
+---
+
 #### `handleMenuLanguage()`
 
 Handle language selection menu (ID/EN).
@@ -153,7 +204,8 @@ void handleMenuLanguage()
 |-----|--------|
 | `1` | Select Indonesian (ID) |
 | `2` | Select English (EN) |
-| `Q` | Quit application |
+| `B` | Back to main menu |
+| `S` | Toggle SFX |
 
 **Transition:** `MENU_LANGUAGE` → `MENU_DURATION`
 
@@ -442,15 +494,38 @@ bool showResetConfirmation()
 
 ---
 
+#### `showClearHistoryConfirmation()`
+
+Display confirmation dialog untuk clear history.
+
+```cpp
+bool showClearHistoryConfirmation()
+```
+
+**Returns:**
+- `true`: User confirmed clear
+- `false`: User cancelled
+
+**Input:**
+| Key | Action |
+|-----|--------|
+| `Y` | Clear history, return true |
+| `N` | Cancel, return false |
+
+---
+
 ## 🔄 State Machine
 
 ```
               Start
                 ↓
-         MENU_LANGUAGE
-           [1] ID  [2] EN  [Q] Quit
-                ↓
-         MENU_DURATION
+           MENU_MAIN
+          [1] Start  [2] History  [Q] Quit  [S] SFX
+                ↓                      ↓
+         MENU_LANGUAGE           MENU_HISTORY
+           [1] ID  [2] EN          [N/P] Page  [C] Clear
+                ↓                      ↑
+         MENU_DURATION    ────────────┘
            [1-5] Duration  [B] Back
                 ↓
             MENU_MODE
