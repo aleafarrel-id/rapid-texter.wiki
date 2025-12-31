@@ -47,6 +47,8 @@ public:
 private:
     static bool sfxEnabled;
     static bool settingsLoaded;
+    static std::atomic<bool> buffersLoaded;
+    static std::atomic<bool> isLoading;
 
 #ifndef _WIN32
     static std::string audioPlayer;
@@ -124,20 +126,21 @@ static bool isEnabled()
 
 ### `preload()`
 
-Preload audio system untuk menghilangkan delay.
+Preload audio system secara **asynchronous** untuk menghilangkan delay.
 
 ```cpp
 static void preload()
 ```
 
 **Purpose:**
-- "Warm up" audio subsystem
-- Mencegah delay saat user pertama kali memutar suara
-- Dipanggil saat aplikasi pertama kali dijalankan
+- Memuat file WAV ke memory di background thread
+- Menghilangkan "UI freeze" saat aplikasi baru dibuka
+- Dipanggil di awal `main()` sebelum GameEngine diinisialisasi
 
 **Behavior:**
-- Windows: Initialize audio driver
-- Linux: Detect available audio player (paplay/aplay)
+- Spawns `std::thread` untuk membaca file dari disk
+- Uses `std::atomic` flags untuk thread safety
+- Otomatis menangani state jika audio diputar saat masih loading
 
 ---
 
@@ -223,7 +226,7 @@ void handleSettingsInput(char key) {
 #include "SFXManager.h"
 
 int main() {
-    // Preload audio system to prevent first-play delay
+    // Preload audio asynchronously at startup
     SFXManager::preload();
     
     GameEngine engine;

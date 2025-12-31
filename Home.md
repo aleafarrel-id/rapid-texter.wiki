@@ -103,6 +103,7 @@ cmake --build .
 
 ### 🔊 Sound Effects
 - Feedback audio untuk navigasi berhasil/gagal
+- **Async Startup Loading** - Zero UI lag
 - Toggle on/off dengan tombol 'S'
 - Persisten (tersimpan di settings)
 
