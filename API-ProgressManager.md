@@ -27,7 +27,7 @@ Dokumentasi lengkap untuk class `ProgressManager` - persistence layer untuk camp
 
 **Features:**
 - Save/Load progress ke/dari JSON file
-- Tracking terpisah per bahasa (ID, EN)
+- Tracking terpisah per bahasa (ID, EN, PROG)
 - Unlock system berdasarkan achievement
 - Reset progress (dengan konfirmasi)
 

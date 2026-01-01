@@ -44,13 +44,14 @@ Struct untuk menyimpan satu entry history permainan.
 struct HistoryEntry {
     double wpm;               // Words Per Minute
     double accuracy;          // Accuracy percentage (0-100)
+    int targetWPM;            // Target WPM untuk pass level
     int errors;               // Jumlah kesalahan
     std::string difficulty;   // "Easy", "Medium", "Hard", "Programmer"
     std::string language;     // "ID", "EN", "PROG"
     std::string mode;         // "Manual", "Campaign"
     std::string timestamp;    // DD/MM/YYYY HH:MM:SS
     
-    HistoryEntry() : wpm(0), accuracy(0), errors(0) {}
+    HistoryEntry() : wpm(0), accuracy(0), targetWPM(0), errors(0) {}
 };
 ```
 
@@ -60,6 +61,7 @@ struct HistoryEntry {
 |-------|------|-------------|
 | `wpm` | double | Words Per Minute hasil |
 | `accuracy` | double | Persentase akurasi (0-100) |
+| `targetWPM` | int | Target WPM untuk pass level |
 | `errors` | int | Jumlah kesalahan |
 | `difficulty` | string | Level kesulitan |
 | `language` | string | Bahasa yang digunakan |
@@ -240,6 +242,7 @@ History disimpan dalam format JSON:
         {
             "wpm": 55.5,
             "accuracy": 92.3,
+            "target_wpm": 60,
             "errors": 3,
             "difficulty": "Medium",
             "language": "EN",
@@ -249,6 +252,7 @@ History disimpan dalam format JSON:
         {
             "wpm": 42.0,
             "accuracy": 85.0,
+            "target_wpm": 40,
             "errors": 7,
             "difficulty": "Easy",
             "language": "ID",

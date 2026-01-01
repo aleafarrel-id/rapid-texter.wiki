@@ -66,6 +66,7 @@ public:
     char getInput();
     void enableRawMode();
     void disableRawMode();
+    bool isCapsLockOn();
     
     // Terminal Info
     int getWidth();
@@ -419,6 +420,31 @@ void disableRawMode()
 ```
 
 **Usage:** Temporarily disable for external script execution.
+
+---
+
+### `isCapsLockOn()`
+
+Check if Caps Lock is currently active.
+
+```cpp
+bool isCapsLockOn()
+```
+
+**Returns:** `true` if Caps Lock is on, `false` otherwise
+
+**Platform:**
+- Windows: `GetKeyState(VK_CAPITAL) & 0x0001`
+- Linux: X11 keyboard state query via `XkbGetIndicatorState()`
+
+**Usage Example:**
+```cpp
+if (terminal.isCapsLockOn()) {
+    // Show warning indicator bahwa Caps Lock aktif
+    terminal.setColor(Color::YELLOW);
+    terminal.print("[CAPS LOCK]");
+}
+```
 
 ---
 

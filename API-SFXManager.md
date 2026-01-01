@@ -43,6 +43,7 @@ public:
     static void toggle();
     static bool isEnabled();
     static void preload();
+    static void cleanup();    // Cleanup resources saat aplikasi exit
 
 private:
     static bool sfxEnabled;
@@ -50,14 +51,34 @@ private:
     static std::atomic<bool> buffersLoaded;
     static std::atomic<bool> isLoading;
 
-#ifndef _WIN32
-    static std::string audioPlayer;
-    static bool audioPlayerDetected;
-    static std::string detectAudioPlayer();
-    static void playAudioLinux(const char* filename);
+#ifdef _WIN32
+    // Audio Pool System (Overlapping Audio Support)
+    static constexpr int AUDIO_POOL_SIZE = 8;
+    static std::vector<char> trueWavData;
+    static std::vector<char> falseWavData;
+    static std::array<HWAVEOUT, AUDIO_POOL_SIZE> waveOutHandles;
+    static std::array<WAVEHDR, AUDIO_POOL_SIZE> waveHeaders;
+    static std::array<std::atomic<bool>, AUDIO_POOL_SIZE> channelBusy;
+    static std::atomic<int> nextChannel;
+    
+    static bool loadWavFile(const char* filename, std::vector<char>& buffer);
+    static void playFromPool(const std::vector<char>& wavData);
+    static void CALLBACK waveOutCallback(HWAVEOUT hwo, UINT uMsg, 
+                                         DWORD_PTR dwInstance, DWORD_PTR dwParam1, 
+                                         DWORD_PTR dwParam2);
+#else
+    // Linux: SDL2_mixer audio pool
+    static std::atomic<bool> sdlInitialized;
+    static void* trueChunk;
+    static void* falseChunk;
+    
+    static bool initSDL();
+    static void playChunk(void* chunk);
 #endif
 };
 ```
+
+> 💡 **Overlapping Audio Support:** SFXManager menggunakan audio pool system dengan 8 channels, memungkinkan multiple sounds diputar bersamaan tanpa saling menimpa.
 
 ---
 
@@ -141,6 +162,31 @@ static void preload()
 - Spawns `std::thread` untuk membaca file dari disk
 - Uses `std::atomic` flags untuk thread safety
 - Otomatis menangani state jika audio diputar saat masih loading
+
+---
+
+### `cleanup()`
+
+Cleanup resources saat aplikasi exit.
+
+```cpp
+static void cleanup()
+```
+
+**Purpose:**
+- Melepaskan audio resources yang sudah di-preload dari memory
+- Menutup waveOut handles (Windows) atau SDL mixer (Linux)
+- Dipanggil otomatis saat aplikasi exit atau dapat dipanggil manual
+
+**Behavior:**
+1. Wait for any playing audio to finish
+2. Close all waveOut handles (Windows) / quit SDL mixer (Linux)
+3. Clear audio buffers dari memory
+4. Reset flags ke initial state
+
+**Platform-Specific:**
+- **Windows:** Calls `waveOutClose()` untuk setiap handle di audio pool
+- **Linux:** Calls `Mix_FreeChunk()` dan `Mix_CloseAudio()`
 
 ---
 

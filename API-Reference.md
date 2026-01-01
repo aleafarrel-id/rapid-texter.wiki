@@ -298,11 +298,11 @@ struct LanguageProgress {
 ### HistoryEntry
 
 Struct untuk menyimpan satu entry history permainan.
-
 ```cpp
 struct HistoryEntry {
     double wpm;               // Words Per Minute
     double accuracy;          // Accuracy percentage (0-100)
+    int targetWPM;            // Target WPM untuk pass level
     int errors;               // Jumlah kesalahan
     std::string difficulty;   // "Easy", "Medium", "Hard", "Programmer"
     std::string language;     // "ID", "EN", "PROG"
