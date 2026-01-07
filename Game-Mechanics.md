@@ -50,7 +50,9 @@ Panduan lengkap untuk gameplay, scoring system, dan progression mechanics di **R
 ---
 
 ![Menu Flow Details](https://github.com/aleafarrel-id/rapid-texter/blob/main/documentation/flow_menu.png)
+---
 ![Gameplay Flow Details](https://github.com/aleafarrel-id/rapid-texter/blob/main/documentation/flow_gameplay.png)
+---
 ![Credits Flow Details](https://github.com/aleafarrel-id/rapid-texter/blob/main/documentation/flow_credits.png)
 
 ---
