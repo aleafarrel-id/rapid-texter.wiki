@@ -308,6 +308,7 @@ struct HistoryEntry {
     std::string language;     // "ID", "EN", "PROG"
     std::string mode;         // "Manual", "Campaign"
     std::string timestamp;    // DD/MM/YYYY HH:MM:SS
+    double timeElapsed;       // Durasi sesi dalam detik
 };
 ```
 
@@ -533,5 +534,5 @@ textProvider.loadWords("en", "nonexistent.txt");
 
 ---
 
-**Last Updated:** December 2025  
+**Last Updated:** January 2026  
 **API Version:** 1.0.0

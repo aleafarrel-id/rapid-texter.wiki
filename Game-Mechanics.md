@@ -303,6 +303,8 @@ Semua permainan dicatat di history:
 |------|-------------|
 | WPM | Words Per Minute |
 | Accuracy | Persentase akurasi |
+| Time | Durasi sesi (detik) |
+| Target WPM | Target yang harus dicapai |
 | Errors | Jumlah kesalahan |
 | Difficulty | Level kesulitan |
 | Language | Bahasa yang digunakan |
@@ -310,8 +312,8 @@ Semua permainan dicatat di history:
 | Timestamp | Waktu permainan |
 
 **Akses History:**
-- Pilih "History" dari Main Menu
-- Gunakan `N`/`P` untuk navigasi halaman
+- Pilih \"Show History\" dari Main Menu
+- Gunakan `1`/`2` untuk navigasi halaman
 - Tekan `C` untuk clear history
 
 ---
@@ -459,6 +461,6 @@ A: First time per language auto-trigger. Setelah itu via Credits.
 
 ---
 
-**Last Updated:** December 2025  
+**Last Updated:** January 2026  
 **Game Version:** 1.0.0  
 **Difficulty Levels:** 4 (Easy, Medium, Hard, Programmer)

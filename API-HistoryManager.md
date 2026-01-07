@@ -50,8 +50,9 @@ struct HistoryEntry {
     std::string language;     // "ID", "EN", "PROG"
     std::string mode;         // "Manual", "Campaign"
     std::string timestamp;    // DD/MM/YYYY HH:MM:SS
+    double timeElapsed;       // Waktu sesi dalam detik
     
-    HistoryEntry() : wpm(0), accuracy(0), targetWPM(0), errors(0) {}
+    HistoryEntry() : wpm(0), accuracy(0), targetWPM(0), errors(0), timeElapsed(0.0) {}
 };
 ```
 
@@ -67,6 +68,7 @@ struct HistoryEntry {
 | `language` | string | Bahasa yang digunakan |
 | `mode` | string | Mode permainan |
 | `timestamp` | string | Waktu permainan |
+| `timeElapsed` | double | Durasi sesi dalam detik |
 
 ---
 
@@ -238,26 +240,28 @@ History disimpan dalam format JSON:
 
 ```json
 {
-    "history": [
+    "entries": [
         {
             "wpm": 55.5,
             "accuracy": 92.3,
-            "target_wpm": 60,
+            "targetWPM": 60,
             "errors": 3,
             "difficulty": "Medium",
             "language": "EN",
             "mode": "Campaign",
-            "timestamp": "31/12/2025 19:30:00"
+            "timestamp": "31/12/2025 19:30:00",
+            "timeElapsed": 45.2
         },
         {
             "wpm": 42.0,
             "accuracy": 85.0,
-            "target_wpm": 40,
+            "targetWPM": 40,
             "errors": 7,
             "difficulty": "Easy",
             "language": "ID",
             "mode": "Manual",
-            "timestamp": "31/12/2025 18:45:00"
+            "timestamp": "31/12/2025 18:45:00",
+            "timeElapsed": 28.7
         }
     ]
 }
@@ -272,13 +276,14 @@ History disimpan dalam format JSON:
 ```cpp
 #include "HistoryManager.h"
 
-void saveGameResult(double wpm, double accuracy, int errors) {
+void saveGameResult(double wpm, double accuracy, int errors, double timeElapsed) {
     HistoryManager history;
     
     HistoryEntry entry;
     entry.wpm = wpm;
     entry.accuracy = accuracy;
     entry.errors = errors;
+    entry.timeElapsed = timeElapsed;  // Waktu sesi dalam detik
     entry.difficulty = "Medium";
     entry.language = "EN";
     entry.mode = "Campaign";
@@ -319,4 +324,4 @@ void displayHistory(int page) {
 
 ---
 
-**Last Updated:** December 2025
+**Last Updated:** January 2026
