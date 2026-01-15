@@ -388,3 +388,14 @@ Stats is **not thread-safe**. If used in multi-threaded context:
 ---
 
 **Last Updated:** December 2025
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ API SettingsManager|API-SettingsManager]] • [[Project Structure ▶|Project-Structure]]
+
+</div>
+

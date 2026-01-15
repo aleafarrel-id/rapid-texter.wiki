@@ -341,3 +341,14 @@ term.print("Right");
 ---
 
 **Last Updated:** December 2025
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ API Terminal|API-Terminal]] • [[API TextProvider ▶|API-TextProvider]]
+
+</div>
+

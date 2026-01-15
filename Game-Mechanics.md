@@ -466,3 +466,13 @@ A: First time per language auto-trigger. Setelah itu via Credits.
 **Last Updated:** January 2026  
 **Game Version:** 1.0.0  
 **Difficulty Levels:** 4 (Easy, Medium, Hard, Programmer)
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ Home|Home]] • [[Build Guide ▶|Build-Guide]]
+
+</div>

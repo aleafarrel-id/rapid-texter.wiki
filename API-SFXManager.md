@@ -335,3 +335,14 @@ Saat `toggle()` dipanggil:
 ---
 
 **Last Updated:** December 2025
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ API HistoryManager|API-HistoryManager]] • [[API SettingsManager ▶|API-SettingsManager]]
+
+</div>
+

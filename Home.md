@@ -174,3 +174,13 @@ Baru di project ini? Ikuti urutan bacaan ini:
 *Fast fingers, faster code!* ⚡
 
 </div>
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[Game Mechanics ▶|Game-Mechanics]]
+
+</div>

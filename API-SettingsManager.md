@@ -293,3 +293,14 @@ settings.json updated
 ---
 
 **Last Updated:** December 2025
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ API SFXManager|API-SFXManager]] • [[API Stats ▶|API-Stats]]
+
+</div>
+

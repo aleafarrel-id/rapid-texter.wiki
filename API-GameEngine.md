@@ -578,3 +578,14 @@ int main() {
 ---
 
 **Last Updated:** December 2025
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ API Reference|API-Reference]] • [[API Terminal ▶|API-Terminal]]
+
+</div>
+

@@ -536,3 +536,13 @@ textProvider.loadWords("en", "nonexistent.txt");
 
 **Last Updated:** January 2026  
 **API Version:** 1.0.0
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ Build Guide|Build-Guide]] • [[API GameEngine ▶|API-GameEngine]]
+
+</div>

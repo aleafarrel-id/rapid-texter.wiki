@@ -683,3 +683,14 @@ while (running) {
 ---
 
 **Last Updated:** December 2025
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ API GameEngine|API-GameEngine]] • [[API GameUI ▶|API-GameUI]]
+
+</div>
+

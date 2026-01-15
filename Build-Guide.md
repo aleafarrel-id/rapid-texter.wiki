@@ -372,3 +372,13 @@ Setelah build berhasil:
 **Last Updated:** December 2025  
 **Build System:** CMake 3.10+  
 **Tested:** Windows 10/11, Ubuntu 20.04+, Fedora 35+, macOS 12+
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ Game Mechanics|Game-Mechanics]] • [[API Reference ▶|API-Reference]]
+
+</div>

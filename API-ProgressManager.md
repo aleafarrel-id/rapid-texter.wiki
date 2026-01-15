@@ -466,3 +466,14 @@ bool confirmReset(ProgressManager& progress, GameUI& ui, Terminal& term) {
 ---
 
 **Last Updated:** December 2025
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ API TextProvider|API-TextProvider]] • [[API HistoryManager ▶|API-HistoryManager]]
+
+</div>
+

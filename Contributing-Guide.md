@@ -458,3 +458,13 @@ cmake --build .
 **Maintainer:** Alea Farrel - [@aleafarrel-id](https://github.com/aleafarrel-id)  
 **License:** MIT  
 **Last Updated:** December 2025
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ Project Structure|Project-Structure]] • [[Home ▶|Home]]
+
+</div>

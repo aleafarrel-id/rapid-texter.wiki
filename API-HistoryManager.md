@@ -325,3 +325,14 @@ void displayHistory(int page) {
 ---
 
 **Last Updated:** January 2026
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ API ProgressManager|API-ProgressManager]] • [[API SFXManager ▶|API-SFXManager]]
+
+</div>
+

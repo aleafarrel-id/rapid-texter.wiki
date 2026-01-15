@@ -764,3 +764,14 @@ Screen Output
 
 **Last Updated:** December 2025  
 **Maintained By:** Alea Farrel & Team
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ API Stats|API-Stats]] • [[Contributing Guide ▶|Contributing-Guide]]
+
+</div>
+

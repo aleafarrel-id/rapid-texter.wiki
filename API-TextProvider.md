@@ -348,3 +348,14 @@ std::string sanitize(const std::string& word) {
 ---
 
 **Last Updated:** December 2025
+
+---
+
+## 🔗 Navigasi
+
+<div align="center">
+
+[[◀ API GameUI|API-GameUI]] • [[API ProgressManager ▶|API-ProgressManager]]
+
+</div>
+
